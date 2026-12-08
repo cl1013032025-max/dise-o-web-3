@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODAÉ - Boutique</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>MODAÉ</h1>
+        <nav>
+            <a href="#inicio" data-vista="inicio" class="activo">Inicio</a>
+            <a href="#productos" data-vista="productos">Productos</a>
+            <a href="#carrito" data-vista="carrito">Carrito (<span id="contador">0</span>)</a>
+            <a href="#calificacion" data-vista="calificacion">Calificar</a>
+            <button type="button" class="modo-toggle" id="modoToggle" aria-label="Cambiar modo oscuro">◐</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="vista bienvenida" id="inicio">
+            <div class="bienvenida-contenido">
+                <p class="etiqueta">Nueva colección 2026</p>
+                <h2>Tu estilo empieza aquí</h2>
+                <p>Piezas seleccionadas para vestir con seguridad, elegancia y personalidad.</p>
+                <button type="button" onclick="mostrarSeccion('productos')">
+                    Explorar colección
+                </button>
+                <form class="suscripcion" id="suscripcion">
+                    <label for="correoSuscripcion">Recibe novedades y promociones</label>
+                    <div>
+                        <input id="correoSuscripcion" type="email" placeholder="tu@email.com" required>
+                        <button type="submit">Suscribirme</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="vista productos" id="productos" hidden>
+            <div class="oferta-banner">
+                <span>OFERTA ESPECIAL</span>
+                <strong>15% en tu segunda prenda</strong>
+            </div>
+            <h2>Nuestra colección · 50 prendas</h2>
+            <div class="controles-catalogo">
+                <input id="buscador" type="search" placeholder="Buscar prendas..." aria-label="Buscar prendas">
+                <select id="filtroPrecio" aria-label="Filtrar por precio">
+                    <option value="todos">Todos los precios</option>
+                    <option value="bajo">Hasta $25</option>
+                    <option value="medio">$26 a $35</option>
+                    <option value="alto">Más de $35</option>
+                </select>
+                <select id="filtroTalla" aria-label="Filtrar por talla">
+                    <option value="todos">Todas las tallas</option>
+                    <option value="S">Talla S</option>
+                    <option value="M">Talla M</option>
+                    <option value="L">Talla L</option>
+                    <option value="XL">Talla XL</option>
+                </select>
+                <select id="filtroColor" aria-label="Filtrar por color">
+                    <option value="todos">Todos los colores</option>
+                    <option value="rosa">Rosa</option>
+                    <option value="negro">Negro</option>
+                    <option value="beige">Beige</option>
+                    <option value="blanco">Blanco</option>
+                </select>
+            </div>
+            <div class="mas-vendidos">
+                <span>Más vendidos</span>
+                <button type="button" onclick="filtrarMasVendidos()">Ver favoritos</button>
+            </div>
+            <p id="sinResultados" class="sin-resultados" hidden>No encontramos prendas con esos filtros.</p>
+            <div class="catalogo">
+                <article class="producto">
+                    <div class="imagen">
+                        <img src="imagenes/vestido-rosa-nuevo.jpg" alt="Vestido rosa">
+                    </div>
+                    <h3>Vestido rosa</h3>
+                    <p>$24.99</p>
+                    <button type="button" onclick="agregar('Vestido rosa', 24.99, 'imagenes/vestido-rosa-nuevo.jpg')">Agregar al carrito</button>
+                </article>
+
+                <article class="producto">
+                    <div class="imagen">
+                        <img src="imagenes/blusa-elegante.jpg" alt="Blusa elegante">
+                    </div>
+                    <h3>Chaqueta negra elegante</h3>
+                    <p>$18.50</p>
+                    <button type="button" onclick="agregar('Chaqueta negra elegante', 18.50, 'imagenes/blusa-elegante.jpg')">Agregar al carrito</button>
+                </article>
+
+                <article class="producto">
+                    <div class="imagen">
+                        <img src="imagenes/bolso-moderno.jpg" alt="Bolso moderno">
+                    </div>
+                    <h3>Bolso moderno</h3>
+                    <p>$29.99</p>
+                    <button type="button" onclick="agregar('Bolso moderno', 29.99, 'imagenes/bolso-moderno.jpg')">Agregar al carrito</button>
+                </article>
+
+                <article class="producto">
+                    <div class="imagen">
+                        <img src="imagenes/zapatos-tacon.jpg" alt="Zapatos de tacón">
+                    </div>
+                    <h3>Zapatos de tacón</h3>
+                    <p>$32.00</p>
+                    <button type="button" onclick="agregar('Zapatos de tacón', 32.00, 'imagenes/zapatos-tacon.jpg')">Agregar al carrito</button>
+                </article>
+
+                <article class="producto">
+                    <div class="imagen">
+                        <img src="imagenes/abrigo-minimal.jpg" alt="Abrigo minimalista">
+                    </div>
+                    <h3>Abrigo minimalista</h3>
+                    <p>$49.99</p>
+                    <button type="button" onclick="agregar('Abrigo minimalista', 49.99, 'imagenes/abrigo-minimal.jpg')">Agregar al carrito</button>
+                </article>
+
+                <article class="producto">
+                    <div class="imagen">
+                        <img src="imagenes/camisa-minimal.jpg" alt="Camisa minimalista">
+                    </div>
+                    <h3>Blusas colgadas minimalistas</h3>
+                    <p>$21.50</p>
+                    <button type="button" onclick="agregar('Blusas colgadas minimalistas', 21.50, 'imagenes/camisa-minimal.jpg')">Agregar al carrito</button>
+                </article>
+
+                <article class="producto">
+                    <div class="imagen">
+                        <img src="imagenes/pantalon-minimal.jpg" alt="Pantalón minimalista">
+                    </div>
+                    <h3>Pantalón minimalista</h3>
+                    <p>$27.99</p>
+                    <button type="button" onclick="agregar('Pantalón minimalista', 27.99, 'imagenes/pantalon-minimal.jpg')">Agregar al carrito</button>
+                </article>
+
+                <article class="producto">
+                    <div class="imagen">
+                        <img src="imagenes/vestido-negro.jpg" alt="Vestido negro">
+                    </div>
+                    <h3>Traje azul masculino</h3>
+                    <p>$35.00</p>
+                    <button type="button" onclick="agregar('Traje azul masculino', 35.00, 'imagenes/vestido-negro.jpg')">Agregar al carrito</button>
+                </article>
+
+                <article class="producto">
+                    <div class="imagen">
+                        <img src="imagenes/zapatos-esenciales-rojos-tacon.jpg" alt="Tacones rojos femeninos">
+                    </div>
+                    <h3>Tacones rojos esenciales</h3>
+                    <p>$38.50</p>
+                    <button type="button" onclick="agregar('Tacones rojos esenciales', 38.50, 'imagenes/zapatos-esenciales-rojos-tacon.jpg')">Agregar al carrito</button>
+                </article>
+
+                <article class="producto">
+                    <div class="imagen">
+                        <img src="imagenes/tenis-minimal.jpg" alt="Tenis minimalistas">
+                    </div>
+                    <h3>Tenis minimalistas</h3>
+                    <p>$42.00</p>
+                    <button type="button" onclick="agregar('Tenis minimalistas', 42.00, 'imagenes/tenis-minimal.jpg')">Agregar al carrito</button>
+                </article>
+
+                <article class="producto">
+                    <div class="imagen"><img src="imagenes/falda-minimal.jpg" alt="Falda minimalista"></div>
+                    <h3>Conjunto falda blanca y negra</h3>
+                    <p>$26.99</p>
+                    <button type="button" onclick="agregar('Conjunto falda blanca y negra', 26.99, 'imagenes/falda-minimal.jpg')">Agregar al carrito</button>
+                </article>
+
+                <article class="producto">
+                    <div class="imagen"><img src="imagenes/saco-elegante.jpg" alt="Saco elegante"></div>
+                    <h3>Conjunto rosa urbano</h3>
+                    <p>$46.00</p>
+                    <button type="button" onclick="agregar('Conjunto rosa urbano', 46.00, 'imagenes/saco-elegante.jpg')">Agregar al carrito</button>
+                </article>
+
+                <article class="producto">
+                    <div class="imagen"><img src="imagenes/sandalias-minimal.jpg" alt="Sandalias minimalistas"></div>
+                    <h3>Sandalias minimalistas</h3>
+                    <p>$29.50</p>
+                    <button type="button" onclick="agregar('Sandalias minimalistas', 29.50, 'imagenes/sandalias-minimal.jpg')">Agregar al carrito</button>
+                </article>
+
+                <article class="producto">
+                    <div class="imagen"><img src="imagenes/bolsa-negra.jpg" alt="Bolsa negra"></div>
+                    <h3>Bolso rosa de hombro</h3>
+                    <p>$34.99</p>
+                    <button type="button" onclick="agregar('Bolso rosa de hombro', 34.99, 'imagenes/bolsa-negra.jpg')">Agregar al carrito</button>
+                </article>
+            </div>
+        </section>
+
+        <section class="vista productos" id="carrito" hidden>
+            <div class="contenido-carrito">
+                <h2>Tu carrito</h2>
+                <ul id="lista"></ul>
+                <div class="resumen-carrito">
+                    <h3>Total: $<span id="total">0.00</span></h3>
+                    <div class="acciones-carrito">
+                        <button type="button" onclick="comprar()">Comprar por WhatsApp</button>
+                        <button type="button" class="boton-secundario" onclick="vaciar()">Vaciar carrito</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="vista calificacion" id="calificacion" hidden>
+            <h2>Califica tu experiencia</h2>
+            <div class="estrellas" aria-label="Calificación">
+                <span role="button" tabindex="0" onclick="calificar(1)">★</span>
+                <span role="button" tabindex="0" onclick="calificar(2)">★</span>
+                <span role="button" tabindex="0" onclick="calificar(3)">★</span>
+                <span role="button" tabindex="0" onclick="calificar(4)">★</span>
+                <span role="button" tabindex="0" onclick="calificar(5)">★</span>
+            </div>
+            <p id="resultado"></p>
+        </section>
+    </main>
+
+    <a class="whatsapp-flotante" href="https://wa.me/50300000000" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp">WhatsApp</a>
+
+    <footer>
+        <p>MODAÉ Boutique</p>
+        <p>Tu estilo, tu esencia</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
